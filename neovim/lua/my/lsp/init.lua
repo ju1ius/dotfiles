@@ -57,7 +57,7 @@ mason_lspconfig.setup_handlers({
     end
   end,
   -- Next, you can provide a dedicated handler for specific servers.
-  -- For example, a handler override for the `rust_analyzer`:
+  -- For example, a handler override for the `rust_analyzer` (required for mrcjkb/rustaceanvim):
   ['rust_analyzer'] = function() end,
 })
 
