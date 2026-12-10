@@ -28,10 +28,18 @@ function M.attach(client, bufnr)
     topic = 'lsp',
     desc = 'Go to implementations',
   })
-  map('n', 'gr', vim.lsp.buf.references, {
+  -- map('n', 'gr', vim.lsp.buf.references, {
+  --   buffer = bufnr,
+  --   topic = 'lsp',
+  --   desc = 'Go to references',
+  -- })
+  map('n', 'gr', nil, {
     buffer = bufnr,
     topic = 'lsp',
     desc = 'Go to references',
+    callback = function()
+      require('telescope.builtin').lsp_references()
+    end,
   })
   map('n', 'gl', vim.diagnostic.open_float, {
     buffer = bufnr,
@@ -54,28 +62,28 @@ function M.attach(client, bufnr)
     desc = 'Show diagnostics loclist',
   })
 
-  if client.supports_method(Methods.textDocument_codeAction, { bufnr = bufnr }) then
+  if client:supports_method(Methods.textDocument_codeAction, bufnr) then
     map('n', '<leader>lca', vim.lsp.buf.code_action, {
       buffer = bufnr,
       topic = 'lsp',
       desc = 'Code action',
     })
   end
-  if client.supports_method(Methods.textDocument_rename, { bufnr = bufnr }) then
+  if client:supports_method(Methods.textDocument_rename, bufnr) then
     map('n', '<leader>lrn', vim.lsp.buf.rename, {
       buffer = bufnr,
       topic = 'lsp',
       desc = 'Rename symbol',
     })
   end
-  if client.supports_method(Methods.textDocument_signatureHelp, { bufnr = bufnr }) then
+  if client:supports_method(Methods.textDocument_signatureHelp, bufnr) then
     map({ 'n', 'i' }, '<C-k>', vim.lsp.buf.signature_help, {
       buffer = bufnr,
       topic = 'lsp',
       desc = 'Show signature',
     })
   end
-  if client.supports_method(Methods.textDocument_formatting, { bufnr = bufnr }) then
+  if client:supports_method(Methods.textDocument_formatting, bufnr) then
     map('n', '<leader>lf', vim.lsp.buf.format, {
       buffer = bufnr,
       topic = 'lsp',

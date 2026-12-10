@@ -40,26 +40,42 @@ mason_lspconfig.setup({
     'bashls',
   },
 })
-mason_lspconfig.setup_handlers({
-  -- The first entry (without a key) will be the default handler
-  -- and will be called for each installed server that doesn't have
-  -- a dedicated handler.
-  function(server_name)
-    -- log.info('Handling server: ' .. server_name)
-    local server = lspconfig[server_name]
-    local ok, settings = pcall(require, 'my.lsp.servers.' .. server_name)
-    if ok then
-      -- log.info('Found settings for ' .. server_name)
-      server.setup(settings)
-    else
-      -- log.info('No settings found for ' .. server_name)
-      server.setup({})
-    end
-  end,
-  -- Next, you can provide a dedicated handler for specific servers.
-  -- For example, a handler override for the `rust_analyzer` (required for mrcjkb/rustaceanvim):
-  ['rust_analyzer'] = function() end,
-})
+
+-- vim.lsp.config('*', {})
+
+for _, server_name in ipairs(mason_lspconfig.get_installed_servers()) do
+  -- log.info('Handling server: ' .. server_name)
+  local server = lspconfig[server_name]
+  local ok, settings = pcall(require, 'my.lsp.servers.' .. server_name)
+  if ok then
+    -- log.info('Found settings for ' .. server_name)
+    server.setup(settings)
+  else
+    -- log.info('No settings found for ' .. server_name)
+    server.setup({})
+  end
+end
+
+-- mason_lspconfig.setup_handlers({
+--   -- The first entry (without a key) will be the default handler
+--   -- and will be called for each installed server that doesn't have
+--   -- a dedicated handler.
+--   function(server_name)
+--     -- log.info('Handling server: ' .. server_name)
+--     local server = lspconfig[server_name]
+--     local ok, settings = pcall(require, 'my.lsp.servers.' .. server_name)
+--     if ok then
+--       -- log.info('Found settings for ' .. server_name)
+--       server.setup(settings)
+--     else
+--       -- log.info('No settings found for ' .. server_name)
+--       server.setup({})
+--     end
+--   end,
+--   -- Next, you can provide a dedicated handler for specific servers.
+--   -- For example, a handler override for the `rust_analyzer` (required for mrcjkb/rustaceanvim):
+--   ['rust_analyzer'] = function() end,
+-- })
 
 ---Main LspAttach handler
 ---@param client lsp.Client
