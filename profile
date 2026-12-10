@@ -40,9 +40,10 @@ fi
 if [ -d "$HOME/.poetry" ]; then
   PATH="$HOME/.poetry/bin:$PATH"
 fi
+export PIXI_HOME="${HOME}/.local/share/pixi"
 
 if [ -e "$HOME/.local/bin/deno" ]; then
-  DENO_INSTALL="$HOME/.local"
+  export DENO_INSTALL="${HOME}/.local"
 fi
 
 # Rust / Rustup
@@ -50,12 +51,13 @@ if [ -f "${HOME}/.cargo/env" ]; then
   . "${HOME}/.cargo/env"
 fi
 
-# bun
-if [ -d "$HOME/.bun" ]; then
-  BUN_INSTALL="$HOME/.bun"
-  PATH="$BUN_INSTALL/bin:$PATH"
+# Yabridge Bottles Wineloader
+# https://github.com/microfortnight/yabridge-bottles-wineloader
+if [ -f "${HOME}/.local/bin/wineloader.sh" ]; then
+  export WINELOADER="${HOME}/.local/bin/wineloader.sh"
 fi
 
+# Local overrides
 if [ -f "${HOME}/.env" ]; then
   . "${HOME}/.env"
 fi
