@@ -34,3 +34,7 @@
   smudge = git-lfs smudge -- %f
   process = git-lfs filter-process
   required = true
+
+[alias]
+  lol = log --oneline --decorate
+  graph = log --graph --oneline --decorate

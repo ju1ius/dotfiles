@@ -5,10 +5,6 @@ alias ll="ls -lah"
 alias nv="nvim"
 alias sys="systemctl"
 alias logs="journalctl"
-##########
-# Git
-##########
-alias gl="git log --oneline --decorate --graph"
 alias lg="lazygit"
 # Runs a one off git server from the current repository
 # Then other can: `git clone git://your.ip.addr/ repo-name`
