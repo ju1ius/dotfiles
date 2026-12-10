@@ -1,9 +1,14 @@
-#!/bin/sh
+#!/usr/bin/env bash
+
 set -e
 
 __ROOT__="$(git rev-parse --show-toplevel)"
 cd "${__ROOT__}" || exit 1
 
+DOTBOT_DIR="${__ROOT__}/deps/dotbot"
+DOTBOT_BIN="${DOTBOT_DIR}/bin/dotbot"
+
+git -C "${DOTBOT_DIR}" submodule sync --quiet --recursive
 git submodule update --init --recursive
 
-./deps/dotbot/bin/dotbot -d . -c install.conf.yaml "$@"
+"${DOTBOT_BIN}" -vd . -c install.conf.yaml "$@"
