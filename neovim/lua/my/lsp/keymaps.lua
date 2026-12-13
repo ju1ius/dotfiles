@@ -4,6 +4,13 @@ local map = require('my.utils.keys').map
 
 local M = {}
 
+---Opens the diagnostic float after a jump (replaces the implicit float of the deprecated goto_next/goto_prev)
+---@param _ vim.Diagnostic?
+---@param bufnr integer
+local function open_float_on_jump(_, bufnr)
+  vim.diagnostic.open_float({ bufnr = bufnr, scope = 'cursor', focus = false })
+end
+
 ---LspAttach handler for keymaps registration
 ---@param client vim.lsp.Client
 ---@param bufnr integer
@@ -35,6 +42,7 @@ function M.attach(client, bufnr)
   -- })
   map('n', 'gr', nil, {
     buffer = bufnr,
+    nowait = true,
     topic = 'lsp',
     desc = 'Go to references',
     callback = function()
@@ -46,12 +54,16 @@ function M.attach(client, bufnr)
     topic = 'lsp',
     desc = 'Show line diagnostics',
   })
-  map('n', ']d', vim.diagnostic.goto_next, {
+  map('n', ']d', function()
+    vim.diagnostic.jump({ count = 1, on_jump = open_float_on_jump })
+  end, {
     buffer = bufnr,
     topic = 'lsp',
     desc = 'Go to next diagnostic',
   })
-  map('n', '[d', vim.diagnostic.goto_prev, {
+  map('n', '[d', function()
+    vim.diagnostic.jump({ count = -1, on_jump = open_float_on_jump })
+  end, {
     buffer = bufnr,
     topic = 'lsp',
     desc = 'Go to previous diagnostic',
