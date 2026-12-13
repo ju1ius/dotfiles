@@ -2,6 +2,7 @@ return {
   {
     -- https://github.com/nvim-treesitter/nvim-treesitter
     'nvim-treesitter/nvim-treesitter',
+    branch = "master", -- TODO: migrate to "main" branch
     vscode = true,
     firenvim = true,
     dependencies = {
