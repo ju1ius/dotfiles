@@ -17,6 +17,7 @@ return {
     -- Automatically add closing tags for HTML and JSX
     'windwp/nvim-ts-autotag',
     firenvim = true,
+    opts = {},
   },
   {
     -- https://github.com/numToStr/Comment.nvim

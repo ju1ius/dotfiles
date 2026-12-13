@@ -64,9 +64,6 @@ return {
         autopairs = {
           enable = true,
         },
-        autotag = {
-          enable = true,
-        },
         -- https://github.com/nvim-treesitter/nvim-treesitter-textobjects
         textobjects = {
           select = {
