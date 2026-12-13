@@ -152,8 +152,8 @@ vim.api.nvim_create_autocmd('FileType', {
 
 -- Plugins -
 if vim.g.vscode then
-  -- https://open-vsx.org/extension/asvetliakov/vscode-neovim
-  local vscode = require('vscode-neovim')
+  -- https://github.com/vscode-neovim/vscode-neovim
+  local vscode = require('vscode')
   -- vim-commentary like mappings
   local function comment_line()
     vscode.call('editor.action.commentLine')
