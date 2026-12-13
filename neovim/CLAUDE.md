@@ -15,19 +15,23 @@ Current task: migrate the config (~40 Lua files, ~2 kSLOC) from Neovim `0.10` to
 - **No network:** The sandbox blocks outbound network access. Do not attempt plugin updates or remote fetches.
 
 ## Isolated Headless Testing
-Only the repository and `$TMPDIR` are writable in the sandbox. Isolate Neovim state in `$TMPDIR` and disable shada. Two gotchas:
+Only the repository and `$TMPDIR` are writable in the sandbox. Isolate Neovim state in `$TMPDIR` and disable shada. Gotchas:
 - Call the real binary, not the bob shim — the shim breaks when `XDG_DATA_HOME` is overridden.
-- Symlink the already-installed plugins into the sandbox data dir; otherwise lazy.nvim tries to `git clone` (no network) and nothing loads.
+- Symlink the already-installed plugins into the sandbox data dir; otherwise lazy.nvim tries to `git clone` (no network) and nothing loads. Link the whole `lazy/` dir: lazy treats individually symlinked plugin dirs as missing.
+- Also symlink `site/` (treesitter parsers and queries installed by nvim-treesitter `main`) and `mason/`; otherwise startup tries to download every parser and LSP servers are missing.
+- Copy the config (tracked files only) instead of symlinking it, so lazy.nvim can never rewrite the real `lazy-lock.json`. Re-run the setup after each edit.
 - Always export `NVIM_LOG_FILE` into `$TMPDIR`, even for one-off `--clean` runs. The sandbox forbids creating Nvim's server socket, and when the log can't be written to `stdpath('log')` Nvim falls back to `./nvim.log`, leaving a stray file in the repo.
 
 ```bash
 S="$TMPDIR/nvim-sandbox"
 NV=~/.local/share/bob/v0.13.0/bin/nvim
-mkdir -p "$S"/{config,data/nvim,state,cache}
-ln -sfn "$PWD" "$S/config/nvim"                       # run from this neovim/ dir
-ln -sfn ~/.local/share/nvim/lazy "$S/data/nvim/lazy"   # installed plugins (read-only use)
+rm -rf "${S:?}" && mkdir -p "$S"/{config/nvim,data/nvim,state,cache}  # fresh each run
+git ls-files -z | xargs -0 cp --parents -t "$S/config/nvim"   # run from this neovim/ dir
+for d in lazy site mason; do                           # installed state (read-only use)
+  ln -sfn ~/.local/share/nvim/$d "$S/data/nvim/$d"
+done
 export XDG_CONFIG_HOME="$S/config" XDG_DATA_HOME="$S/data" XDG_STATE_HOME="$S/state" XDG_CACHE_HOME="$S/cache"
-export NVIM_LOG_FILE="$S/nvim.log"                     # see below
+export NVIM_LOG_FILE="$S/nvim.log"                     # see above
 
 "$NV" -i NONE --headless "+qall"                       # startup must print nothing to stderr
 ```
