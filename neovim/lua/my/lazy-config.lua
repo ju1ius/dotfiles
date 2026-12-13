@@ -44,6 +44,14 @@ require('lazy').setup({
   rocks = {
     enabled = false,
   },
+  performance = {
+    rtp = {
+      -- lazy.nvim picks `<prefix>/lib64/nvim` whenever `<prefix>/lib64` exists,
+      -- which drops the bundled parsers on Debian (`/usr/lib64` only holds the dynamic loader).
+      -- see https://github.com/folke/lazy.nvim/issues/2177
+      paths = { vim.fn.fnamemodify(vim.v.progpath, ':p:h:h') .. '/lib/nvim' },
+    },
+  },
 })
 
 require('my.utils.keys').register_lazy_keys()
