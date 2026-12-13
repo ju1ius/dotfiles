@@ -46,7 +46,7 @@ return {
   {
     -- https://github.com/j-hui/fidget.nvim
     'j-hui/fidget.nvim',
-    tag = 'legacy',
+    version = '^2',
     event = 'LspAttach',
     opts = {},
   },
