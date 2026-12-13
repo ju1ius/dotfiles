@@ -16,6 +16,8 @@ function M.attach(client, bufnr)
 
   if client:supports_method(Methods.textDocument_documentHighlight, bufnr) then
     local group = vim.api.nvim_create_augroup('ju1ius/lsp/cursor_highlight', { clear = false })
+    -- on_attach can run several times per buffer (multiple clients, dynamic registration)
+    vim.api.nvim_clear_autocmds({ group = group, buffer = bufnr })
     vim.api.nvim_create_autocmd({ 'CursorHold', 'InsertLeave', 'BufEnter' }, {
       group = group,
       buffer = bufnr,
@@ -32,6 +34,7 @@ function M.attach(client, bufnr)
 
   if client:supports_method(Methods.textDocument_inlayHint, bufnr) then
     local group = vim.api.nvim_create_augroup('ju1ius/lsp/toggle_inlay_hints', { clear = false })
+    vim.api.nvim_clear_autocmds({ group = group, buffer = bufnr })
     -- Initial inlay hint display.
     -- Without the delay inlay hints aren't displayed at the very start.
     vim.defer_fn(function()
