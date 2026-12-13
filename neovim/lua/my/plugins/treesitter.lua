@@ -88,7 +88,7 @@ return {
       vim.opt.foldmethod = 'expr'
       -- start with folds open by default
       vim.opt.foldlevelstart = 99
-      vim.opt.foldtext = 'v:lua.vim.treesitter.foldtext()'
+      vim.opt.foldtext = ''
       vim.opt.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
     end,
   },
