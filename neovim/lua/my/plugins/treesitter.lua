@@ -2,11 +2,17 @@ return {
   {
     -- https://github.com/nvim-treesitter/nvim-treesitter
     'nvim-treesitter/nvim-treesitter',
-    branch = "master", -- TODO: migrate to "main" branch
+    branch = 'main',
+    -- nvim-treesitter does not support lazy-loading
+    lazy = false,
     vscode = true,
     firenvim = true,
     dependencies = {
-      { 'nvim-treesitter/nvim-treesitter-textobjects' },
+      {
+        -- https://github.com/nvim-treesitter/nvim-treesitter-textobjects
+        'nvim-treesitter/nvim-treesitter-textobjects',
+        branch = 'main',
+      },
       {
         -- https://github.com/nvim-treesitter/nvim-treesitter-context
         'nvim-treesitter/nvim-treesitter-context',
@@ -14,72 +20,80 @@ return {
       },
     },
     build = ':TSUpdate',
-    event = { 'VeryLazy' },
     config = function(plugin, opts)
-      local configs = require('nvim-treesitter.configs')
       local K = require('my.utils.keys')
 
-      K.map({ 'n' }, '<leader>v', nil, {
+      -- Incremental selection is built into Neovim, document it.
+      K.map({ 'x', 'o' }, 'an', nil, {
         topic = 'select',
-        desc = [[Initiate incremental selection, then use +/- to increment/decrement or s to select scope.]],
+        desc = 'Select parent (outer) treesitter node. Use `van` to start a selection from normal mode.',
+      })
+      K.map({ 'x', 'o' }, 'in', nil, {
+        topic = 'select',
+        desc = 'Select child (inner) treesitter node',
+      })
+      K.map('x', ']n', nil, {
+        topic = 'select',
+        desc = 'Select next treesitter node',
+      })
+      K.map('x', '[n', nil, {
+        topic = 'select',
+        desc = 'Select previous treesitter node',
       })
 
-      configs.setup({
-        -- one of "all", "maintained" (parsers with maintainers), or a list of languages
-        -- stylua: ignore
-        ensure_installed = {
-          'bash', 'c', 'cmake', 'comment', 'cpp',
-          'dockerfile', 'glsl', 'go', 'graphql',
-          'html', 'http', 'java',
-          'javascript', 'jsdoc', 'json', 'json5', 'jsonc',
-          'lua', 'make', 'ninja', 'perl', 'php', 'python',
-          'regex', 'rst', 'ruby', 'rust',
-          'scss', 'supercollider', 'svelte', 'toml', 'tsx', 'typescript',
-          'vim', 'vue', 'yaml', 'zig',
-        },
-        -- install languages synchronously (only applied to `ensure_installed`)
-        sync_install = false,
-        -- List of parsers to ignore installing
-        ignore_install = { '' },
-        highlight = {
-          -- false will disable the whole extension
-          enable = not vim.g.vscode,
-          -- list of language that will be disabled
-          disable = { '' },
-          additional_vim_regex_highlighting = false,
-        },
-        indent = {
-          enable = true,
-          disable = { 'yaml' },
-        },
-        incremental_selection = {
-          enable = true,
-          keymaps = {
-            init_selection = '<leader>v',
-            node_incremental = '+',
-            scope_incremental = 's',
-            node_decremental = '-',
-          },
-        },
-        autopairs = {
-          enable = true,
-        },
-        -- https://github.com/nvim-treesitter/nvim-treesitter-textobjects
-        textobjects = {
-          select = {
-            enable = true,
-            -- Automatically jump forward to textobj, similar to targets.vim
-            lookahead = true,
-            keymaps = {
-              -- You can use the capture groups defined in textobjects.scm
-              ['af'] = '@function.outer',
-              ['if'] = '@function.inner',
-              ['ac'] = '@class.outer',
-              ['ic'] = '@class.inner',
-            },
-          },
+      -- No-op for parsers that are already installed.
+      -- stylua: ignore
+      require('nvim-treesitter').install({
+        'bash', 'c', 'cmake', 'comment', 'cpp',
+        'dockerfile', 'glsl', 'go', 'graphql',
+        'html', 'http', 'java',
+        'javascript', 'jsdoc', 'json', 'json5',
+        'lua', 'make', 'ninja', 'perl', 'php', 'python',
+        'regex', 'rst', 'ruby', 'rust',
+        'scss', 'supercollider', 'svelte', 'toml', 'tsx', 'typescript',
+        'vim', 'vue', 'yaml', 'zig',
+      })
+
+      vim.api.nvim_create_autocmd('FileType', {
+        group = vim.api.nvim_create_augroup('ju1ius/treesitter', {}),
+        desc = 'Enable treesitter highlighting and indentation',
+        callback = function(args)
+          local lang = vim.treesitter.language.get_lang(args.match)
+          if not lang or not vim.treesitter.language.add(lang) then
+            return
+          end
+          if not vim.g.vscode then
+            vim.treesitter.start(args.buf, lang)
+          end
+          if lang ~= 'yaml' then
+            vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+          end
+        end,
+      })
+
+      -- https://github.com/nvim-treesitter/nvim-treesitter-textobjects
+      require('nvim-treesitter-textobjects').setup({
+        select = {
+          -- Automatically jump forward to textobj, similar to targets.vim
+          lookahead = true,
         },
       })
+      local select = require('nvim-treesitter-textobjects.select')
+      -- You can use the capture groups defined in textobjects.scm
+      for lhs, textobject in pairs({
+        ['af'] = { '@function.outer', 'Select around function' },
+        ['if'] = { '@function.inner', 'Select inside function' },
+        ['ac'] = { '@class.outer', 'Select around class' },
+        ['ic'] = { '@class.inner', 'Select inside class' },
+      }) do
+        K.map({ 'x', 'o' }, lhs, nil, {
+          topic = 'select',
+          desc = textobject[2],
+          callback = function()
+            select.select_textobject(textobject[1], 'textobjects')
+          end,
+        })
+      end
 
       -- set foldmethod to expression
       vim.opt.foldmethod = 'expr'
