@@ -3,7 +3,7 @@ local Methods = vim.lsp.protocol.Methods
 local M = {}
 
 ---LspAttach handler for commands registration
----@param client lsp.Client
+---@param client vim.lsp.Client
 ---@param bufnr integer
 function M.attach(client, bufnr)
   vim.api.nvim_buf_create_user_command(bufnr, 'LspDebug', function()

@@ -78,7 +78,7 @@ end
 -- })
 
 ---Main LspAttach handler
----@param client lsp.Client
+---@param client vim.lsp.Client
 ---@param bufnr integer
 local function on_attach(client, bufnr)
   require('my.lsp.keymaps').attach(client, bufnr)

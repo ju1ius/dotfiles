@@ -5,7 +5,7 @@ local map = require('my.utils.keys').map
 local M = {}
 
 ---LspAttach handler for keymaps registration
----@param client lsp.Client
+---@param client vim.lsp.Client
 ---@param bufnr integer
 function M.attach(client, bufnr)
   map('n', 'K', vim.lsp.buf.hover, {
