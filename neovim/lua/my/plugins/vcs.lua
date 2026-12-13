@@ -8,27 +8,22 @@ return {
       require('gitsigns').setup({
         -- register the keymaps ourselves so we can have nice documentation
         on_attach = function(bufno)
-          map('n', ']c', "&diff ? ']c' : '<cmd>Gitsigns next_hunk<CR>'", {
+          map('n', ']c', "&diff ? ']c' : '<cmd>Gitsigns nav_hunk next<CR>'", {
             buffer = bufno,
             expr = true,
             topic = 'git',
             desc = 'Go to next hunk',
           })
-          map('n', '[c', "&diff ? '[c' : '<cmd>Gitsigns prev_hunk<CR>'", {
+          map('n', '[c', "&diff ? '[c' : '<cmd>Gitsigns nav_hunk prev<CR>'", {
             buffer = bufno,
             expr = true,
             topic = 'git',
             desc = 'Go to previous hunk',
           })
-          map({ 'n', 'v' }, '<leader>ghs', '<cmd>Gitsigns stage_hunk<CR>', {
+          map({ 'n', 'v' }, '<leader>ght', '<cmd>Gitsigns stage_hunk<CR>', {
             buffer = bufno,
-            desc = 'Git stage current hunk',
+            desc = 'Git toggle stage/unstage current hunk',
             topic = 'git',
-          })
-          map('n', '<leader>ghu', '<cmd>Gitsigns undo_stage_hunk<CR>', {
-            buffer = bufno,
-            topic = 'git',
-            desc = 'Undo stage hunk',
           })
           map({ 'n', 'v' }, '<leader>ghr', '<cmd>Gitsigns reset_hunk<CR>', {
             buffer = bufno,
