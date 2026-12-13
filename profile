@@ -19,11 +19,6 @@ if [ -d "$HOME/.local/share/man" ]; then
   MANPATH="${MANPATH-$(manpath)}:${HOME}/.local/share/man"
 fi
 
-# neovim binaries
-if [ -d "$HOME/.local/share/bob/nvim-bin" ]; then
-  PATH="$HOME/.local/share/bob/nvim-bin:$PATH"
-fi
-
 # Composer binaries
 if [ -d "$HOME/.config/composer/vendor/bin" ]; then
   PATH="$HOME/.config/composer/vendor/bin:$PATH"
