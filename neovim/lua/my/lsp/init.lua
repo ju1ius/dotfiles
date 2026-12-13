@@ -12,11 +12,9 @@ require('my.lsp.styles')
 require('neoconf').setup({})
 require('neodev').setup({})
 
-local lspconfig = require('lspconfig')
-local util = require('lspconfig.util')
 local cmp_lsp = require('cmp_nvim_lsp')
 
-util.default_config = vim.tbl_deep_extend('force', util.default_config, {
+vim.lsp.config('*', {
   capabilities = vim.tbl_deep_extend(
     'force',
     vim.lsp.protocol.make_client_capabilities(),
@@ -34,27 +32,28 @@ util.default_config = vim.tbl_deep_extend('force', util.default_config, {
 
 require('mason').setup()
 local mason_lspconfig = require('mason-lspconfig')
+
+-- Register per-server settings before mason-lspconfig enables the servers.
+for _, server_name in ipairs(mason_lspconfig.get_installed_servers()) do
+  -- log.info('Handling server: ' .. server_name)
+  local ok, settings = pcall(require, 'my.lsp.servers.' .. server_name)
+  if ok then
+    -- log.info('Found settings for ' .. server_name)
+    vim.lsp.config(server_name, settings)
+  end
+end
+
 mason_lspconfig.setup({
   ensure_installed = {
     'lua_ls',
     'bashls',
   },
+  -- calls `vim.lsp.enable()` for installed servers.
+  automatic_enable = {
+    -- handled by rustaceanvim
+    exclude = { 'rust_analyzer' },
+  },
 })
-
--- vim.lsp.config('*', {})
-
-for _, server_name in ipairs(mason_lspconfig.get_installed_servers()) do
-  -- log.info('Handling server: ' .. server_name)
-  local server = lspconfig[server_name]
-  local ok, settings = pcall(require, 'my.lsp.servers.' .. server_name)
-  if ok then
-    -- log.info('Found settings for ' .. server_name)
-    server.setup(settings)
-  else
-    -- log.info('No settings found for ' .. server_name)
-    server.setup({})
-  end
-end
 
 -- mason_lspconfig.setup_handlers({
 --   -- The first entry (without a key) will be the default handler
