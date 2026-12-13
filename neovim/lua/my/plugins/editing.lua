@@ -51,7 +51,7 @@ return {
           highlight = 'Whitespace',
         },
         exclude = {
-          buftypes = { 'terminal', 'no_file' },
+          buftypes = { 'terminal', 'nofile' },
           filetypes = {
             'help',
             'startify',
