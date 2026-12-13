@@ -18,6 +18,7 @@ Current task: migrate the config (~40 Lua files, ~2 kSLOC) from Neovim `0.10` to
 Only the repository and `$TMPDIR` are writable in the sandbox. Isolate Neovim state in `$TMPDIR` and disable shada. Two gotchas:
 - Call the real binary, not the bob shim — the shim breaks when `XDG_DATA_HOME` is overridden.
 - Symlink the already-installed plugins into the sandbox data dir; otherwise lazy.nvim tries to `git clone` (no network) and nothing loads.
+- Always export `NVIM_LOG_FILE` into `$TMPDIR`, even for one-off `--clean` runs. The sandbox forbids creating Nvim's server socket, and when the log can't be written to `stdpath('log')` Nvim falls back to `./nvim.log`, leaving a stray file in the repo.
 
 ```bash
 S="$TMPDIR/nvim-sandbox"
@@ -26,6 +27,7 @@ mkdir -p "$S"/{config,data/nvim,state,cache}
 ln -sfn "$PWD" "$S/config/nvim"                       # run from this neovim/ dir
 ln -sfn ~/.local/share/nvim/lazy "$S/data/nvim/lazy"   # installed plugins (read-only use)
 export XDG_CONFIG_HOME="$S/config" XDG_DATA_HOME="$S/data" XDG_STATE_HOME="$S/state" XDG_CACHE_HOME="$S/cache"
+export NVIM_LOG_FILE="$S/nvim.log"                     # see below
 
 "$NV" -i NONE --headless "+qall"                       # startup must print nothing to stderr
 ```
