@@ -31,9 +31,9 @@ return {
     cmd = { 'ConformInfo' },
     keys = {
       {
-        '<leadef>cF',
+        '<leader>cF',
         function()
-          require('conform').format({ formatter = { 'injected' } })
+          require('conform').format({ formatters = { 'injected' } })
         end,
         desc = 'Format injected languages',
       },
