@@ -41,6 +41,9 @@ require('lazy').setup({
   install = {
     colorscheme = { 'onedark', 'habamax' },
   },
+  rocks = {
+    enabled = false,
+  },
 })
 
 require('my.utils.keys').register_lazy_keys()
