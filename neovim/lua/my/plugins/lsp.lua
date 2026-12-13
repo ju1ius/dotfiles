@@ -31,10 +31,10 @@ return {
     dependencies = {
       { 'nvim-tree/nvim-web-devicons' },
     },
-    cmd = { 'TroubleToggle' },
+    cmd = { 'Trouble' },
     init = function()
       local map = require('my.utils.keys').map
-      map('n', '<leader>td', ':TroubleToggle<CR>', {
+      map('n', '<leader>td', ':Trouble diagnostics toggle<CR>', {
         topic = 'lsp',
         desc = 'Toggle diagnostics window (trouble.nvim)',
       })
