@@ -7,7 +7,7 @@ local M = {}
 ---@param bufnr integer
 function M.attach(client, bufnr)
   vim.api.nvim_buf_create_user_command(bufnr, 'LspDebug', function()
-    require('my.utils.lsp').dump_clients({ buffer = bufnr })
+    require('my.utils.lsp').dump_clients(bufnr)
   end, { desc = '[lsp] Dump LSP client configuration' })
 
   if client:supports_method(Methods.textDocument_formatting, bufnr) then

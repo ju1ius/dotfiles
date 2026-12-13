@@ -18,7 +18,7 @@ end
 ---@param buffer integer
 function M.dump_clients(buffer)
   buffer = buffer or 0
-  local clients = vim.lsp.get_clients(buffer)
+  local clients = vim.lsp.get_clients({ bufnr = buffer })
   local lines = vim.split(vim.inspect(clients), '\n')
   local win, buf = show_in_split(lines)
   vim.api.nvim_set_option_value('filetype', 'lua', { buf = buf })
