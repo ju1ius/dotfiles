@@ -122,7 +122,7 @@ vim.api.nvim_create_autocmd('FileType', {
   callback = function(args)
     map('n', '<cr>', '<c-]>', {
       buffer = args.buf,
-      topics = 'help',
+      topic = 'help',
       desc = '<enter> to follow help tags',
     })
   end,
@@ -133,7 +133,7 @@ vim.api.nvim_create_autocmd('FileType', {
   callback = function(args)
     map('n', '<bs>', '<c-T>', {
       buffer = args.buf,
-      topics = 'help',
+      topic = 'help',
       desc = '<backspace> to navigate back',
     })
   end,
@@ -144,7 +144,7 @@ vim.api.nvim_create_autocmd('FileType', {
   callback = function(args)
     map('n', 'q', ':q<cr>', {
       buffer = args.buf,
-      topics = 'help',
+      topic = 'help',
       desc = '<q> to quit help',
     })
   end,

@@ -37,12 +37,12 @@ return {
       })
       map('n', '<C-tab>', '<Cmd>BufferLineCycleNext<CR>', {
         noremap = true,
-        topics = 'bufferline',
+        topic = 'bufferline',
         desc = 'go to next tab',
       })
       map('n', '<S-tab>', '<Cmd>BufferLineCyclePrev<CR>', {
         noremap = true,
-        topics = 'bufferline',
+        topic = 'bufferline',
         desc = 'go to previous tab',
       })
     end,
