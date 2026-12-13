@@ -1,21 +1,17 @@
 local Methods = vim.lsp.protocol.Methods
 
---- Diagnostic severities.
-local Signs = {
-  ERROR = { name = 'DiagnosticSignError', text = '' },
-  WARN = { name = 'DiagnosticSignWarn', text = '' },
-  HINT = { name = 'DiagnosticSignHint', text = '' },
-  INFO = { name = 'DiagnosticSignInfo', text = '' },
+--- Diagnostic icons by severity.
+local ICONS = {
+  [vim.diagnostic.severity.ERROR] = '',
+  [vim.diagnostic.severity.WARN] = '',
+  [vim.diagnostic.severity.HINT] = '',
+  [vim.diagnostic.severity.INFO] = '',
 }
-
-for _, sign in pairs(Signs) do
-  vim.fn.sign_define(sign.name, { texthl = sign.name, text = sign.text, numhl = '' })
-end
 
 vim.diagnostic.config({
   -- show signs
   signs = {
-    active = Signs,
+    text = ICONS,
   },
   update_in_insert = true,
   underline = true,
@@ -24,7 +20,7 @@ vim.diagnostic.config({
     --
     prefix = '',
     format = function(diag)
-      local icon = Signs[vim.diagnostic.severity[diag.severity]].text
+      local icon = ICONS[diag.severity]
       local message = vim.split(diag.message, '\n')[1]
       return string.format('%s %s ', icon, message)
     end,
@@ -38,7 +34,7 @@ vim.diagnostic.config({
     -- Show severity icons as prefixes.
     prefix = function(diag)
       local level = vim.diagnostic.severity[diag.severity]
-      local prefix = string.format(' %s ', Signs[level].text)
+      local prefix = string.format(' %s ', ICONS[diag.severity])
       return prefix, 'diagnostic' .. level:gsub('^%l', string.upper)
     end,
   },
