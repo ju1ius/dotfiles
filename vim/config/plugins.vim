@@ -26,8 +26,14 @@ Plug 'jiangmiao/auto-pairs'
 " Smart selection inside pairs (vv, then v to expand or Ctrl+Shift+v to reduce)
 Plug 'gorkunov/smartpairs.vim'
 
+if filereadable('/usr/share/doc/fzf/examples/fzf.vim')
+  Plug '/usr/share/doc/fzf/examples/fzf.vim'
+else
+  Plug 'junegunn/fzf', {'do': { -> fzf#install() } }
+  Plug 'junegunn/fzf.vim'
+endif
+
 Plug 'liuchengxu/vim-which-key'
-Plug 'junegunn/fzf',  {'dir': '~/bin/fzf', 'do': './install --all'} | Plug 'junegunn/fzf.vim'
 Plug 'airblade/vim-rooter'
 
 " ----- VCS

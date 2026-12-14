@@ -129,6 +129,10 @@ if command -v pyenv 1>/dev/null 2>&1; then
   eval "$(pyenv virtualenv-init -)"
 fi
 
+if [[ -f /usr/share/doc/fzf/examples/key-bindings.bash ]]; then
+  source /usr/share/doc/fzf/examples/key-bindings.bash
+fi
+
 if [[ -f ~/.clisnips.bash ]]; then
   # clisnips key bindings
   source ~/.clisnips.bash
