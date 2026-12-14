@@ -5,13 +5,21 @@ return {
     -- https://github.com/neovim/nvim-lspconfig
     'neovim/nvim-lspconfig',
     dependencies = {
-      { 'folke/neoconf.nvim', cmd = 'Neoconf', config = false, dependencies = { 'nvim-lspconfig' } },
       'williamboman/mason.nvim',
       'williamboman/mason-lspconfig.nvim',
     },
     config = function()
       require('my.lsp')
     end,
+  },
+  {
+    -- https://github.com/mrjones2014/codesettings.nvim
+    -- Merges project-local `.vscode/settings.json`, `codesettings.json` and `lspsettings.json`
+    -- into LSP server settings (via the `before_init` hook in `my.lsp`).
+    'mrjones2014/codesettings.nvim',
+    -- The plugin lazy-loads its own parts.
+    lazy = false,
+    opts = {},
   },
   {
     -- https://github.com/folke/lazydev.nvim

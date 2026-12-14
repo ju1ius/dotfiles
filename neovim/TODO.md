@@ -6,7 +6,7 @@
     * [ ] rust-tools.nvim
     * [ ] check better UI plugins
     * [x] replace neodev.nvim (archived, no-op with `vim.lsp.config`) with https://github.com/folke/lazydev.nvim
-    * [ ] replace neoconf.nvim (inactive, no support for `vim.lsp.config`) (use native exrc + json parsing for vscode settings)
+    * [x] replace neoconf.nvim (inactive, no support for `vim.lsp.config`) (use native exrc + codesettings.nvim)
 * FORMAT:
   * [ ] conform.nvim
 * MISC:

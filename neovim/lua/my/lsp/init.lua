@@ -8,12 +8,16 @@ vim.lsp.log.set_level('off')
 
 require('my.lsp.styles')
 
--- this has to come before lspconfig
-require('neoconf').setup({})
-
 local cmp_lsp = require('cmp_nvim_lsp')
 
+---Merges project-local settings files (`.vscode/settings.json`, etc.) into the server settings.
+---@param config vim.lsp.ClientConfig
+local function load_local_settings(_, config)
+  require('codesettings').with_local_settings(config.name, config)
+end
+
 vim.lsp.config('*', {
+  before_init = load_local_settings,
   capabilities = vim.tbl_deep_extend(
     'force',
     vim.lsp.protocol.make_client_capabilities(),
@@ -38,6 +42,14 @@ for _, server_name in ipairs(mason_lspconfig.get_installed_servers()) do
   local ok, settings = pcall(require, 'my.lsp.servers.' .. server_name)
   if ok then
     -- log.info('Found settings for ' .. server_name)
+    -- A server's own `before_init` replaces the global one, so chain them.
+    local before_init = settings.before_init
+    if before_init then
+      settings.before_init = function(params, config)
+        load_local_settings(params, config)
+        before_init(params, config)
+      end
+    end
     vim.lsp.config(server_name, settings)
   end
 end
