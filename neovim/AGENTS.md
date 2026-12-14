@@ -1,18 +1,16 @@
-# CLAUDE.md
-
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+# AGENTS.md
 
 ## Context
-This directory is the `neovim/` subtree of a dotfiles repo (`~/.dotfiles`). `install.conf.yaml` (dotbot) symlinks it to `~/.config/nvim`, so every edit here is immediately live in the user's real editor. Neovim is managed by **bob**: `~/.local/bin/nvim` is a bob shim; the real binary is `~/.local/share/bob/<version>/bin/nvim`.
+This directory is the `neovim/` subtree of the dotfiles repo.
+dotbot symlinks it to `~/.config/nvim`, so every edit here is immediately live in the user's real editor.
+Neovim is managed by **bob**: `~/.local/bin/nvim` is a bob shim; the real binary is `~/.local/share/bob/<version>/bin/nvim`.
 
 Targets Neovim `0.13` (bob). Debian's system `/usr/bin/nvim` (`0.12`) should also start cleanly with this config.
 
 ## Scope & Constraints
-- **Workspace:** Only edit files inside this Neovim directory. Do not touch unrelated dotfiles or `~/.config` / `~/.local` paths directly. (Untracked shell dotfiles such as `.bashrc`, `.zshrc`, `.gitconfig` may appear in this directory; they are not part of the Neovim config — leave them alone.)
-- **Minimal diff & preservation:** Preserve the existing code style, formatting, naming conventions, and file/directory structure. Do not rename, move, split, or merge files, and do not perform unsolicited refactoring or reformatting beyond what the task requires.
 - **Style:** `../stylua.toml` — 2-space indent, single quotes preferred (stylua is not installed; format by hand).
-- **Git hygiene:** Do not run `git commit`, `git push`, or destructive git commands. Leave changes unstaged/staged for manual `git diff` review. Commit messages in this repo use the `[nv] ...` prefix. Don't leave `lazy-lock.json` changes behind unless intended.
-- **No network:** The sandbox blocks outbound network access. Do not attempt plugin updates or remote fetches.
+- **Git hygiene:** Don't leave `lazy-lock.json` changes behind unless intended.
+- **No network:** When running in a sandbox , do not attempt remnote fetches or plugin updates.
 
 ## Isolated Headless Testing
 Only the repository and `$TMPDIR` are writable in the sandbox. Isolate Neovim state in `$TMPDIR` and disable shada. Gotchas:
