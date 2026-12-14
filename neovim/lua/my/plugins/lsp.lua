@@ -6,13 +6,26 @@ return {
     'neovim/nvim-lspconfig',
     dependencies = {
       { 'folke/neoconf.nvim', cmd = 'Neoconf', config = false, dependencies = { 'nvim-lspconfig' } },
-      { 'folke/neodev.nvim', opts = {} },
       'williamboman/mason.nvim',
       'williamboman/mason-lspconfig.nvim',
     },
     config = function()
       require('my.lsp')
     end,
+  },
+  {
+    -- https://github.com/folke/lazydev.nvim
+    -- Configures lua_ls for editing the Neovim config and plugins.
+    'folke/lazydev.nvim',
+    ft = 'lua',
+    cmd = 'LazyDev',
+    opts = {
+      library = {
+        -- Load luvit types when the `vim.uv` word is found
+        { path = '${3rd}/luv/library', words = { 'vim%.uv' } },
+        { path = 'nvim-lspconfig', words = { 'lspconfig.settings' } },
+      },
+    },
   },
   {
     'nvimtools/none-ls.nvim',

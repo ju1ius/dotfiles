@@ -79,6 +79,9 @@ return {
           end,
         },
         sources = cmp.config.sources({
+          -- Completions for Neovim/plugin module names in `require(..)`, hides the other groups when it has results
+          { name = 'lazydev' },
+        }, {
           { name = 'nvim_lsp' },
           { name = 'luasnip' },
           { name = 'path' },

@@ -8,9 +8,8 @@ vim.lsp.log.set_level('off')
 
 require('my.lsp.styles')
 
--- these have to come before lspconfig
+-- this has to come before lspconfig
 require('neoconf').setup({})
-require('neodev').setup({})
 
 local cmp_lsp = require('cmp_nvim_lsp')
 

@@ -5,7 +5,7 @@
     * [ ] schemastore: https://github.com/b0o/SchemaStore.nvim
     * [ ] rust-tools.nvim
     * [ ] check better UI plugins
-    * [ ] replace neodev.nvim (archived, no-op with `vim.lsp.config`) with https://github.com/folke/lazydev.nvim
+    * [x] replace neodev.nvim (archived, no-op with `vim.lsp.config`) with https://github.com/folke/lazydev.nvim
     * [ ] replace neoconf.nvim (inactive, no support for `vim.lsp.config`) (use native exrc + json parsing for vscode settings)
 * FORMAT:
   * [ ] conform.nvim
