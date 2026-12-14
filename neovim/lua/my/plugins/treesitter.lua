@@ -12,6 +12,8 @@ return {
         -- https://github.com/nvim-treesitter/nvim-treesitter-textobjects
         'nvim-treesitter/nvim-treesitter-textobjects',
         branch = 'main',
+        vscode = true,
+        firenvim = true,
       },
       {
         -- https://github.com/nvim-treesitter/nvim-treesitter-context
