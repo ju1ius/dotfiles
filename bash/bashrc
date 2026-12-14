@@ -42,9 +42,6 @@ fi
 if [[ "$color_prompt" = yes ]] && command -v starship >/dev/null; then
   export STARSHIP_CONFIG=~/.dotfiles/starship/config.toml
   eval "$(starship init bash)"
-elif [[ "$color_prompt" = yes && -f ~/.dotfiles/bash/prompt.sh ]]; then
-  export PROMPT_USE_NERDFONT=1
-  source ~/.dotfiles/bash/prompt.sh
 else
   # Use default debian prompt
 
