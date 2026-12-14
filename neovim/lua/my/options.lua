@@ -40,6 +40,10 @@ if not vim.g.vscode then
   vim.opt.undofile = true
 end
 
+-------------------- Project-local config
+-- source `.nvim.lua` from the current directory and its parents (must be allowed with `:trust`)
+vim.opt.exrc = true
+
 -------------------- GUI
 vim.opt.cmdheight = 1
 -- popup menu height
