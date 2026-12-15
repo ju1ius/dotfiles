@@ -2,7 +2,7 @@
 
 ## Context
 This directory is the `neovim/` subtree of the dotfiles repo.
-dotbot symlinks it to `~/.config/nvim`, so every edit here is immediately live in the user's real editor.
+mise symlinks it to `~/.config/nvim`, so every edit here is immediately live in the user's real editor.
 Neovim is managed by **bob**: `~/.local/bin/nvim` is a bob shim; the real binary is `~/.local/share/bob/<version>/bin/nvim`.
 
 Targets Neovim `0.13` (bob). Debian's system `/usr/bin/nvim` (`0.12`) should also start cleanly with this config.

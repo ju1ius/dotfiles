@@ -1,0 +1,9 @@
+[tools]
+node = "26"
+neovim = "latest"
+# TODO: switch these from apt if needed
+# starship = "latest"
+# ripgrep = "latest"
+# bat = "latest"
+# lazygit = "latest"
+# delta = "latest"

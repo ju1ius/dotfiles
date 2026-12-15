@@ -15,6 +15,9 @@ fi
 if [ -d "$HOME/.local/bin" ]; then
   PATH="$HOME/.local/bin:$PATH"
 fi
+if [ -d "$HOME/.local/share/mise/shims" ]; then
+  PATH="$HOME/.local/share/mise/shims:$PATH"
+fi
 if [ -d "$HOME/.local/share/man" ]; then
   MANPATH="${MANPATH-$(manpath)}:${HOME}/.local/share/man"
 fi

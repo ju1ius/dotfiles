@@ -1,0 +1,46 @@
+# https://mise.jdx.dev/dotfiles.html
+[settings]
+dotfiles.relative_symlinks = true
+
+[bootstrap.packages]
+"apt:build-essential" = "latest"
+"apt:git" = "latest"
+"apt:curl" = "latest"
+"apt:fzf" = "latest"
+"apt:kitty" = "latest"
+"apt:starship" = "latest"
+"apt:ripgrep" = "latest"
+"apt:bat" = "latest"
+"apt:lazygit" = "latest"
+"apt:git-delta" = "latest"
+
+[bootstrap.repos]
+"~/.local/share/complete-alias" = { url = "https://github.com/cykerway/complete-alias.git", ref = "7f2555c2fe7a1f248ed2d4301e46c8eebcbbc4e2" }
+
+[bootstrap.hooks]
+pre-dotfiles = [
+  "mkdir -p ~/.local/share/vim/swap ~/.local/share/vim/backup",
+]
+
+[dotfiles]
+"~/bin" = { source = "bin", mode = "symlink-each" }
+"~/.config/fontconfig/conf.d" = { source = "fontconfig", mode = "symlink-each" }
+"~/.config/user-dirs.dirs" = "xdg/user-dirs.dirs"
+"~/.config/mise/config.toml" = "mise/config.toml"
+"~/.profile" = "profile"
+"~/.xsessionrc" = "xsessionrc"
+"~/.bash_profile" = "bash/bash_profile"
+"~/.bashrc" = "bash/bashrc"
+"~/.bash_completion" = "bash/completion.sh"
+"~/.config/git/config" = "git/config"
+"~/.config/lazygit/config.yml" = "lazygit/config.yml"
+"~/.tmux.conf" = "tmux/tmux.conf"
+"~/.editorconfig" = ".editorconfig"
+"~/.vim" = "vim"
+"~/.vimrc" = "vim/init.vim"
+"~/.config/nvim" = "neovim"
+"~/.config/VSCodium/User/settings.json" = "vscode/settings.json"
+"~/.npmrc" = "node/npmrc"
+"~/.config/kitty" = "kitty"
+"~/.config/bat" = "bat"
+"~/.config/xfce4/terminal/colorschemes" = "xfce4/terminal/colorschemes"

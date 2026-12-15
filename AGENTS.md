@@ -1,7 +1,7 @@
 # AGENTS.md
 
 ## Context
-This directory is a dotfiles repository. It uses dotbot (configured in install.conf.yaml) to install files and directories from the repo into the user home directory.
+This directory is a dotfiles repository. It uses mise (`mise.toml`, applied by `./install`) to install files and directories from the repo into the user home directory, plus apt packages and repos (`[bootstrap]`). Global tools are in `mise/config.toml`.
 
 ## Scope & Constraints
 - **Workspace:** Only edit files inside this directory. Do not touch unrelated dotfiles or `~/.config` / `~/.local` paths directly. 

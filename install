@@ -5,10 +5,5 @@ set -e
 __ROOT__="$(git rev-parse --show-toplevel)"
 cd "${__ROOT__}" || exit 1
 
-DOTBOT_DIR="${__ROOT__}/deps/dotbot"
-DOTBOT_BIN="${DOTBOT_DIR}/bin/dotbot"
-
-git -C "${DOTBOT_DIR}" submodule sync --quiet --recursive
-git submodule update --init --recursive
-
-"${DOTBOT_BIN}" -vd . -c install.conf.yaml "$@"
+mise trust --quiet "${__ROOT__}/mise.toml"
+mise bootstrap "$@"
