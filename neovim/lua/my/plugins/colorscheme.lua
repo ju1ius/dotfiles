@@ -6,7 +6,7 @@ return {
     firenvim = true,
     config = function(plugin, opts)
       require('onedark').setup({
-        style = 'dark',
+        style = 'darker',
       })
       vim.cmd.colorscheme('onedark')
     end,
