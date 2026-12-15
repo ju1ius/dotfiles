@@ -1,0 +1,13 @@
+[Scheme]
+Name=One Dark Darker
+ColorForeground=#a0a8b7
+ColorBackground=#1f2329
+ColorCursor=#a0a8b7
+ColorCursorForeground=#1f2329
+ColorCursorUseDefault=FALSE
+ColorSelection=#a0a8b7
+ColorSelectionBackground=#323641
+ColorSelectionUseDefault=FALSE
+ColorBoldUseDefault=TRUE
+TabActivityColor=#e55561
+ColorPalette=#0e1013;#e55561;#8ebd6b;#e2b86b;#4fa6ed;#bf68d9;#48b0bd;#dcdfe4;#535965;#e55561;#8ebd6b;#e2b86b;#4fa6ed;#bf68d9;#48b0bd;#dcdfe4
