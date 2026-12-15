@@ -46,36 +46,37 @@ map('n', 'J', 'mzJ`z', {
 })
 
 -- window navigation
-map('n', '<C-h>', '<C-w>h', {
+map('n', '<C-Left>', '<C-w>h', {
   desc = 'Go to window left',
 })
-map('n', '<C-j>', '<C-w>j', {
+map('n', '<C-Down>', '<C-w>j', {
   desc = 'Go to window down',
 })
-map('n', '<C-k>', '<C-w>k', {
+map('n', '<C-Up>', '<C-w>k', {
   desc = 'Go to window up',
 })
-map('n', '<C-l>', '<C-w>l', {
+map('n', '<C-Right>', '<C-w>l', {
   desc = 'Go to window right',
 })
+
 -- buffer navigation
-map('n', '<S-l>', ':bnext<CR>', {
+map('n', '<M-Left>', ':bnext<CR>', {
   desc = 'Go to next buffer',
 })
-map('n', '<S-h>', ':bprevious<CR>', {
+map('n', '<M-Right>', ':bprevious<CR>', {
   desc = 'Go to previous buffer',
 })
 -- resize windows w/ arrow keys
-map('n', '<C-Up>', ':resize +2<CR>', {
+map('n', '<S-Up>', ':resize +2<CR>', {
   desc = 'Increase window height',
 })
-map('n', '<C-Down>', ':resize -2<CR>', {
+map('n', '<S-Down>', ':resize -2<CR>', {
   desc = 'Decrease window height',
 })
-map('n', '<C-Left>', ':vertical resize -2<CR>', {
+map('n', '<S-Left>', ':vertical resize -2<CR>', {
   desc = 'Decrease window width',
 })
-map('n', '<C-Right>', ':vertical resize +2<CR>', {
+map('n', '<S-Right>', ':vertical resize +2<CR>', {
   desc = 'Increase window width',
 })
 
