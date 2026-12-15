@@ -61,6 +61,8 @@ end
 vim.cmd.colorscheme('default')
 vim.opt.background = 'dark'
 
+require('vim._core.ui2').enable({ enable = true })
+
 -- search & replace
 if vim.fn.executable('rg') then
   vim.opt.grepprg = [[rg --vimgrep --smart-case]]
