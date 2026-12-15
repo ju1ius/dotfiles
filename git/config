@@ -4,6 +4,7 @@
 
 [core]
   editor = nvim
+  pager = delta
 [init]
   defaultBranch = main
 [pull]
@@ -21,6 +22,8 @@
   ui = true
 [column]
   ui = auto
+[include]
+  path = ~/.local/share/nvim/lazy/onedark.nvim/extras/delta/onedark_darker.gitconfig
 
 [diff]
   tool = nvimdiff
@@ -28,12 +31,17 @@
   prompt = false
 [merge]
   tool = nvimdiff2
+[interactive]
+  difffilter = delta --color-only
 
 [filter "lfs"]
   clean = git-lfs clean -- %f
   smudge = git-lfs smudge -- %f
   process = git-lfs filter-process
   required = true
+
+[delta]
+  feature = onedark-darker
 
 [alias]
   lol = log --oneline --decorate
