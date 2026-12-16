@@ -66,6 +66,9 @@ mason_lspconfig.setup({
   },
 })
 
+-- Servers not managed by mason (settings in `after/lsp/<name>.lua`).
+vim.lsp.enable('mise')
+
 require('mason-tool-installer').setup({
   ensure_installed = {
     'stylua',
