@@ -42,6 +42,8 @@
 
 [delta]
   feature = onedark-darker
+  navigate = true
+  line-numbers = true
 
 [alias]
   lol = log --oneline --decorate
