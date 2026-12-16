@@ -12,10 +12,10 @@ local function init()
   map('n', '<leader>fr', ':Telescope oldfiles<CR>', {
     desc = 'Find recent files',
   })
-  map('n', '<leader>fgc', ':Telescope git_commits<CR>', {
+  map('n', '<leader>fc', ':Telescope git_commits<CR>', {
     desc = 'Find git commit',
   })
-  map('n', '<leader>fgcb', ':Telescope git_bcommits<CR>', {
+  map('n', '<leader>fcb', ':Telescope git_bcommits<CR>', {
     desc = 'Find git commit for current buffer',
   })
   map('n', '<C-t>', ':Telescope live_grep<CR>', {
@@ -76,7 +76,7 @@ return {
     },
     cmd = 'Telescope',
     keys = {
-      { '<leader>tel', ':Telescope<CR>', desc = 'Lanch Telescope', topic = 'telescope,search' },
+      { '<leader>tel', ':Telescope<CR>', desc = 'Launch Telescope', topic = 'telescope,search' },
     },
     init = init,
     config = setup,
