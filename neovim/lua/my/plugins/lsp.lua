@@ -7,6 +7,8 @@ return {
     dependencies = {
       'williamboman/mason.nvim',
       'williamboman/mason-lspconfig.nvim',
+      -- https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim
+      'WhoIsSethDaniel/mason-tool-installer.nvim',
     },
     config = function()
       require('my.lsp')

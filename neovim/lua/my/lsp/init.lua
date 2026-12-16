@@ -66,6 +66,14 @@ mason_lspconfig.setup({
   },
 })
 
+require('mason-tool-installer').setup({
+  ensure_installed = {
+    'stylua',
+    'shellcheck',
+    'shfmt',
+  },
+})
+
 -- mason_lspconfig.setup_handlers({
 --   -- The first entry (without a key) will be the default handler
 --   -- and will be called for each installed server that doesn't have
