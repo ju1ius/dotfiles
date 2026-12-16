@@ -20,10 +20,8 @@ gui:
     selectedLineBgColor:
       - "#3e4452"
       - bold
-    selectedRangeBgColor:
-      - reverse
-      - bold
 git:
-  pagers:
-    - colorArg: always
-      pager: delta --dark --line-numbers --paging=never
+  diffRenderers:
+    - name: delta
+      colorArg: always
+      command: delta --dark --line-numbers --paging=never
