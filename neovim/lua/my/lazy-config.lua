@@ -34,6 +34,8 @@ require('lazy').setup({
   checker = {
     enabled = not vim.g.vscode,
     frequency = 3600 * 4,
+    -- Pending updates are shown in the statusline instead.
+    notify = false,
   },
   change_detection = {
     enabled = not vim.g.vscode,

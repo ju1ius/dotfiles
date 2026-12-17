@@ -50,6 +50,7 @@ local function make_macro_component()
 end
 
 return function()
+  local lazy_status = require('lazy.status')
   require('lualine').setup({
     options = {
       theme = 'onedark',
@@ -62,6 +63,8 @@ return function()
       lualine_b = { 'branch', 'diff', 'diagnostics' },
       lualine_c = { 'filename' },
       lualine_x = {
+        -- Pending plugin updates (lazy.nvim checker has notify = false)
+        { lazy_status.updates, cond = lazy_status.has_updates, color = 'WarningMsg' },
         { 'encoding', cond = not_utf8 },
         { 'fileformat', cond = format_is_not_unix },
         'filetype',
