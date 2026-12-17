@@ -3,9 +3,8 @@
 
 return {
   {
-    -- https://github.com/echasnovski/mini.pairs
-    -- TODO: check https://github.com/windwp/nvim-autopairs
-    'echasnovski/mini.pairs',
+    -- https://github.com/nvim-mini/mini.pairs
+    'nvim-mini/mini.pairs',
     firenvim = true,
     event = 'VeryLazy',
     opts = {
