@@ -68,10 +68,15 @@ function M.attach(client, bufnr)
     topic = 'lsp',
     desc = 'Go to previous diagnostic',
   })
-  map('n', '<leader>lq', vim.diagnostic.setloclist, {
+  map('n', '<leader>ldf', vim.diagnostic.setloclist, {
     buffer = bufnr,
     topic = 'lsp',
-    desc = 'Show diagnostics loclist',
+    desc = 'Show diagnostics loclist (buffer)',
+  })
+  map('n', '<leader>ldw', vim.diagnostic.setqflist, {
+    buffer = bufnr,
+    topic = 'lsp',
+    desc = 'Show diagnostics quickfix list (workspace)',
   })
 
   if client:supports_method(Methods.textDocument_codeAction, bufnr) then
