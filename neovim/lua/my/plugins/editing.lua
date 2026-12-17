@@ -12,6 +12,18 @@ return {
     },
   },
   {
+    -- https://github.com/nvim-mini/mini.comment
+    'nvim-mini/mini.comment',
+    event = 'VeryLazy',
+    opts = {
+      options = {
+        custom_commentstring = function()
+          return require('ts_context_commentstring.internal').calculate_commentstring() or vim.bo.commentstring
+        end,
+      },
+    },
+  },
+  {
     -- https://github.com/nvim-mini/mini.surround
     'nvim-mini/mini.surround',
     vscode = true,
@@ -22,16 +34,6 @@ return {
     'windwp/nvim-ts-autotag',
     firenvim = true,
     opts = {},
-  },
-  {
-    -- https://github.com/numToStr/Comment.nvim
-    -- TODO: check https://github.com/echasnovski/mini.comment
-    'numToStr/Comment.nvim',
-    config = function(plugin, opts)
-      require('Comment').setup({
-        pre_hook = require('ts_context_commentstring.integrations.comment_nvim').create_pre_hook(),
-      })
-    end,
   },
   {
     -- https://github.com/lukas-reineke/indent-blankline.nvim
