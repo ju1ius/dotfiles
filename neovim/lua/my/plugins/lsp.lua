@@ -5,8 +5,8 @@ return {
     -- https://github.com/neovim/nvim-lspconfig
     'neovim/nvim-lspconfig',
     dependencies = {
-      'williamboman/mason.nvim',
-      'williamboman/mason-lspconfig.nvim',
+      'mason-org/mason.nvim',
+      'mason-org/mason-lspconfig.nvim',
       -- https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim
       'WhoIsSethDaniel/mason-tool-installer.nvim',
     },
