@@ -12,6 +12,11 @@ return {
     },
   },
   {
+    -- https://github.com/nvim-mini/mini.surround
+    'nvim-mini/mini.surround',
+    vscode = true,
+  },
+  {
     -- https://github.com/windwp/nvim-ts-autotag
     -- Automatically add closing tags for HTML and JSX
     'windwp/nvim-ts-autotag',
@@ -27,12 +32,6 @@ return {
         pre_hook = require('ts_context_commentstring.integrations.comment_nvim').create_pre_hook(),
       })
     end,
-  },
-  {
-    -- https://github.com/machakann/vim-sandwich
-    -- TODO: check https://github.com/echasnovski/mini.surround
-    'machakann/vim-sandwich',
-    vscode = true,
   },
   {
     -- https://github.com/lukas-reineke/indent-blankline.nvim
