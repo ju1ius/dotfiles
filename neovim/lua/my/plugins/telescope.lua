@@ -21,7 +21,7 @@ local function init()
   map('n', '<C-t>', ':Telescope live_grep<CR>', {
     desc = 'Telescope live grep',
   })
-  map('n', '<leader>fk', ':Telescope my_keymaps list layout_strategy=center<CR>', {
+  map('n', '<leader>fk', ':Telescope my_keymaps layout_strategy=center<CR>', {
     desc = 'Find key mapping',
   })
 end

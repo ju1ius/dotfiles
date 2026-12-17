@@ -158,6 +158,6 @@ end
 return telescope.register_extension({
   setup = function() end,
   exports = {
-    list = pick,
+    my_keymaps = pick,
   },
 })
