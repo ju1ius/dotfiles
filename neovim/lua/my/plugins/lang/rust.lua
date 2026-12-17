@@ -1,7 +1,7 @@
 -- https://github.com/mrcjkb/rustaceanvim
 return {
   'mrcjkb/rustaceanvim',
-  version = '^6',
+  version = '^9',
   lazy = false,
   opts = {},
   config = function(_, opts)
