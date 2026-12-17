@@ -3,9 +3,9 @@
 ## Context
 This directory is the `neovim/` subtree of the dotfiles repo.
 mise symlinks it to `~/.config/nvim`, so every edit here is immediately live in the user's real editor.
-Neovim is managed by **bob**: `~/.local/bin/nvim` is a bob shim; the real binary is `~/.local/share/bob/<version>/bin/nvim`.
+Neovim is managed by **mise** (`neovim = "latest"` in `../mise/config.toml`): `~/.local/share/mise/shims/nvim` is a mise shim; the real binary is `~/.local/share/mise/installs/neovim/latest/bin/nvim`.
 
-Targets Neovim `0.13` (bob). Debian's system `/usr/bin/nvim` (`0.12`) should also start cleanly with this config.
+Targets Neovim `0.13` (mise). Debian's system `/usr/bin/nvim` (`0.12`) should also start cleanly with this config.
 
 ## Scope & Constraints
 - **Style:** `../stylua.toml` — 2-space indent, single quotes preferred (stylua is not installed; format by hand).
@@ -14,7 +14,7 @@ Targets Neovim `0.13` (bob). Debian's system `/usr/bin/nvim` (`0.12`) should als
 
 ## Isolated Headless Testing
 Only the repository and `$TMPDIR` are writable in the sandbox. Isolate Neovim state in `$TMPDIR` and disable shada. Gotchas:
-- Call the real binary, not the bob shim — the shim breaks when `XDG_DATA_HOME` is overridden.
+- Call the real binary, not the mise shim — the shim breaks when `XDG_DATA_HOME` is overridden.
 - Symlink the already-installed plugins into the sandbox data dir; otherwise lazy.nvim tries to `git clone` (no network) and nothing loads. Link the whole `lazy/` dir: lazy treats individually symlinked plugin dirs as missing.
 - Also symlink `site/` (treesitter parsers and queries installed by nvim-treesitter `main`) and `mason/`; otherwise startup tries to download every parser and LSP servers are missing.
 - Copy the config (tracked files only) instead of symlinking it, so lazy.nvim can never rewrite the real `lazy-lock.json`. Re-run the setup after each edit.
@@ -22,7 +22,7 @@ Only the repository and `$TMPDIR` are writable in the sandbox. Isolate Neovim st
 
 ```bash
 S="$TMPDIR/nvim-sandbox"
-NV=~/.local/share/bob/v0.13.0/bin/nvim
+NV=~/.local/share/mise/installs/neovim/latest/bin/nvim
 rm -rf "${S:?}" && mkdir -p "$S"/{config/nvim,data/nvim,state,cache}  # fresh each run
 git ls-files -z | xargs -0 cp --parents -t "$S/config/nvim"   # run from this neovim/ dir
 for d in lazy site mason; do                           # installed state (read-only use)
