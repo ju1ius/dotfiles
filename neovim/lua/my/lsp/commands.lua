@@ -55,7 +55,7 @@ function M.attach(client, bufnr)
       buffer = bufnr,
       desc = 'Disable inlay hints',
       callback = function()
-      vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
+        vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
       end,
     })
   end

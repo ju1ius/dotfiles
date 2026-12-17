@@ -138,13 +138,13 @@ return {
     end,
   },
   {
-    "rcarriga/nvim-notify",
+    'rcarriga/nvim-notify',
     keys = {
       {
-        "<leader>dn",
-        desc = "Dismiss all Notifications",
+        '<leader>dn',
+        desc = 'Dismiss all Notifications',
         function()
-          require("notify").dismiss({ silent = true, pending = true })
+          require('notify').dismiss({ silent = true, pending = true })
         end,
       },
     },
@@ -158,12 +158,12 @@ return {
       end,
       on_open = function(win)
         if vim.api.nvim_win_is_valid(win) then
-          vim.api.nvim_win_set_config(win, { zindex = 100, border = "single" })
+          vim.api.nvim_win_set_config(win, { zindex = 100, border = 'single' })
         end
       end,
     },
     init = function()
-      vim.notify = require("notify")
+      vim.notify = require('notify')
       -- -- when noice is not enabled, install notify on VeryLazy
       -- if not Util.has("noice.nvim") then
       --   Util.on_very_lazy(function()
@@ -171,5 +171,5 @@ return {
       --   end)
       -- end
     end,
-  }
+  },
 }
