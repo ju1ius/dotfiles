@@ -8,7 +8,7 @@ Neovim is managed by **mise** (`neovim = "latest"` in `../mise/config.toml`): `~
 Targets Neovim `0.13` (mise). Debian's system `/usr/bin/nvim` (`0.12`) should also start cleanly with this config.
 
 ## Scope & Constraints
-- **Style:** `../stylua.toml` — 2-space indent, single quotes preferred (stylua is not installed; format by hand).
+- **Style:** `../stylua.toml` — 2-space indent, single quotes preferred. Format only the code you changed, never whole files (minimal diff). The Mason-installed stylua (not on `PATH`) can format a byte range: `~/.local/share/nvim/mason/bin/stylua --search-parent-directories --range-start <byte> --range-end <byte> <file>` (find offsets with `grep -bo`). Without `--search-parent-directories`, running from this `neovim/` dir misses `../stylua.toml` and falls back to tab indentation. Afterwards check `git diff` for lines you didn't mean to touch.
 - **Git hygiene:** Don't leave `lazy-lock.json` changes behind unless intended.
 - **No network:** When running in a sandbox , do not attempt remnote fetches or plugin updates.
 
