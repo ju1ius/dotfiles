@@ -96,7 +96,7 @@ return {
         },
         on_attach = function(bufno)
           local api = require('nvim-tree.api')
-          api.config.mappings.default_on_attach(bufno)
+          api.map.on_attach.default(bufno)
           map('n', '+', '', {
             buffer = bufno,
             desc = 'cd',
