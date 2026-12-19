@@ -22,3 +22,14 @@ do
     command = 'startinsert',
   })
 end
+
+do
+  local group = vim.api.nvim_create_augroup('ju1ius/startup_directory', {})
+  vim.api.nvim_create_autocmd('VimEnter', {
+    group = group,
+    desc = 'Open the file explorer according to startup arguments',
+    callback = function(args)
+      require('my.utils.startup').open_file_explorer_for_startup_args(args)
+    end,
+  })
+end

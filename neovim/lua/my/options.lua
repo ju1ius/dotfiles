@@ -71,3 +71,5 @@ end
 -- recommended for nvim-tree
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
+-- disable the native `dir` plugin (see `:h dir`)
+vim.g.loaded_nvim_dir_plugin = 1
